@@ -10,6 +10,16 @@ A single motor must move the rotary arm along a reference while keeping the pend
 
 *Revised controller, composite reference. The top left panel compares the simulated arm angle in blue with the requested angle in dashed red. The lower middle panel shows the applied motor voltage.*
 
+## What is a furuta pendulum
+
+<img width="450" height="450" alt="furuta" src="https://github.com/user-attachments/assets/e345e645-350f-49c6-85bb-df0ce26ffd4d" />
+
+
+## Physics of a furuta pendulum
+
+<img width="500" height="305" alt="Furuta_pendulum" src="https://github.com/user-attachments/assets/bb624068-69db-4a29-93c5-001f347cb478" />
+
+
 ## What changed in the model
 
 The first implementation forms a learning target by subtracting pole angular acceleration from motor voltage. The quantities have different units. The revision multiplies voltage by the state-dependent motor gain, so the input term has units of angular acceleration. It also changes the last feature of the Gaussian process for the rotary arm.
