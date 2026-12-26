@@ -2,7 +2,7 @@
 
 **Taha Souhail Haddaoui** · Control engineering · MATLAB and Simulink
 
-A single motor must move the rotary arm along a reference while keeping the pendulum balanced. In the first implementation, every command reached the ±5 V limit. In the revised implementation, the largest command magnitude on the same composite reference was **3.724 V**.
+I implemented a Gaussian process model predictive controller in MATLAB and built a separate nonlinear plant in Simulink. A single motor must move the rotary arm along a reference while keeping the pendulum balanced. I investigated how the choice of training target and the conversion from acceleration to motor voltage affect tracking. In the first implementation, every command reached the ±5 V limit. In the revised implementation, the largest command magnitude on the same composite reference was **3.724 V**.
 
 [Revised controller](matlab/furuta_gpmpc_quanser_ubar_patch.m) · [Original controller](matlab/furuta_gpmpc_quanser_full.m) · [Simulation records](results/) · [Simulink plant](simulink/furuta_plant_block.slx)
 
@@ -10,12 +10,12 @@ A single motor must move the rotary arm along a reference while keeping the pend
 
 *Revised controller, composite reference. The top left panel compares the simulated arm angle in blue with the requested angle in dashed red. The lower middle panel shows the applied motor voltage.*
 
-## What is a furuta pendulum
+## How the Furuta pendulum works
 
 <img width="450" height="450" alt="furuta" src="https://github.com/user-attachments/assets/e345e645-350f-49c6-85bb-df0ce26ffd4d" />
 
 
-## Physics of a furuta pendulum
+## Dynamics of the Furuta pendulum
 
 <img width="500" height="305" alt="Furuta_pendulum" src="https://github.com/user-attachments/assets/bb624068-69db-4a29-93c5-001f347cb478" />
 
@@ -67,6 +67,12 @@ The arm reaches roughly 36 radians. Compare the vertical scales before comparing
 The [plant model](simulink/furuta_plant_block.slx) is a separate dynamics exercise saved in Simulink R2024a. The two controller scripts above integrate their own plant. Their figures do not come from this block.
 
 The [parameter function](simulink/furuta_params_paper.m), [continuous dynamics](simulink/furuta_dynamics_appendixIIA.m), [model builder](simulink/build_furuta_plant_model.m) and [test function](simulink/test_furuta_plant_model.m) are included. The builder requires the base-workspace variable `p_furuta`. Its header gives the original setup instructions. Check the test output for a warning if the Simulink version falls back to zero input.
+
+## Related studies
+
+- [System identification and RST control](https://github.com/tahahdsouhail/furuta-system-identification) explores an alternative local model using a MuJoCo log and a pole-placement design.
+- [GP control in Python](https://github.com/tahahdsouhail/furuta-mujoco-gpmpc) compares the optimiser’s runtime with the control deadline.
+- [Paper relation map](https://github.com/tahahdsouhail/knowledge-graph-extraction/blob/main/figures/control-communities.png) shows how I organised the mathematical argument behind the reference method.
 
 ## Project context
 
